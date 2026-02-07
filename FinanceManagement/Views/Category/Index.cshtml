@@ -1,0 +1,61 @@
+﻿@model IEnumerable<FinanceManagement.Models.Category>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<h1 style="text-align:center;background-color:moccasin;color:coral">List of Category</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Type)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.User)
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Type)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserId)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.CategoryId" class="btn btn-warning btn-sm">Edit</a> 
+                <a asp-action="Details" asp-route-id="@item.CategoryId" class="btn btn-primary btn-sm">Details</a> 
+                <a asp-action="Delete" asp-route-id="@item.CategoryId" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+    <tr>
+        
+        <td colspan="9" align="center" class="text-start">
+            <a asp-action="Create" class="btn btn-primary btn-align-left">Add Category</a>
+            <a asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary">Back</a>
+
+        </td>
+        
+    </tr>
+</table>
+            

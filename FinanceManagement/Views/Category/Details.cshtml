@@ -1,0 +1,24 @@
+﻿@model FinanceManagement.Models.Category
+@{
+    ViewData["Title"] = "Category Details";
+}
+<h2>Category Details</h2>
+
+<hr />
+
+<div class="mb-3">
+    <label><strong>Name:</strong></label>
+    <div>@Model.Name</div>
+</div>
+
+<div class="mb-3">
+    <label><strong>Type:</strong></label>
+    <div>@Model.Type</div>
+</div>
+
+<div class="">
+    <label><strong>UserId:</strong></label>
+    <div>@Model.UserId</div>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>
