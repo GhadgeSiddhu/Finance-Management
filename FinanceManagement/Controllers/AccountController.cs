@@ -1,4 +1,5 @@
 ﻿using FinanceManagement.Data;
+using FinanceManagement.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -44,6 +45,36 @@ namespace FinanceManagement.Controllers
         {
             HttpContext.Session.Clear();
             return RedirectToAction("Login", "Account");
+        }
+
+        [HttpGet]
+        public IActionResult Register()
+        {
+            return View();
+        }
+
+        [HttpPost,ValidateAntiForgeryToken]
+        public async Task<IActionResult> Register(User user)
+        {
+            if(!ModelState.IsValid)
+            {
+                return View(user);
+            }
+
+            var existingUser = context.users.FirstOrDefault(u => u.Email == user.Email);
+
+            if(existingUser != null)
+            {
+                ModelState.AddModelError("", "Email already registered.");
+                return View(user);
+            }
+
+            user.Role = "User";
+
+            context.users.Add(user);
+            await context.SaveChangesAsync();
+
+            return RedirectToAction("Login");
         }
     }
 }

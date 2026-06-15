@@ -1,61 +1,103 @@
 ﻿@model IEnumerable<FinanceManagement.Models.Category>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Categories";
 }
 
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger">
-        @TempData["Error"]
+<div class="container mt-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="fw-bold text-primary mb-0">📂 Categories</h2>
+            <small class="text-muted">Manage income and expense categories</small>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            + Add Category
+        </a>
     </div>
-}
 
-<h1 style="text-align:center;background-color:moccasin;color:coral">List of Category</h1>
+    <!-- Error Alert -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Type)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.User)
-            </th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Type)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.UserId)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.CategoryId" class="btn btn-warning btn-sm">Edit</a> 
-                <a asp-action="Details" asp-route-id="@item.CategoryId" class="btn btn-primary btn-sm">Details</a> 
-                <a asp-action="Delete" asp-route-id="@item.CategoryId" class="btn btn-danger btn-sm">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-    <tr>
-        
-        <td colspan="9" align="center" class="text-start">
-            <a asp-action="Create" class="btn btn-primary btn-align-left">Add Category</a>
-            <a asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary">Back</a>
+    <!-- Category Table Card -->
+    <div class="card shadow-sm">
 
-        </td>
-        
-    </tr>
-</table>
-            
+        <div class="card-body p-0">
+            <div class="table-responsive">
+
+                <table class="table table-striped table-hover mb-0 text-center align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>UserId</th>
+                            <th style="width: 220px;">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@item.Name</td>
+
+                                <td>
+                                    <span class="badge @(item.Type == "Income" ? "bg-success" : "bg-danger")">
+                                        @item.Type
+                                    </span>
+                                </td>
+
+                                <td>@item.UserId</td>
+
+                                <td>
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.CategoryId"
+                                       class="btn btn-warning btn-sm me-1">
+                                        Edit
+                                    </a>
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.CategoryId"
+                                       class="btn btn-info btn-sm me-1 text-white">
+                                        Details
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.CategoryId"
+                                       class="btn btn-danger btn-sm">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="card-footer bg-light d-flex justify-content-between">
+            <a asp-controller="Dashboard"
+               asp-action="Index"
+               class="btn btn-outline-secondary">
+                ← Back to Dashboard
+            </a>
+
+            <span class="text-muted align-self-center">
+                Total Categories: @Model.Count()
+            </span>
+        </div>
+
+    </div>
+
+</div>

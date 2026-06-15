@@ -21,6 +21,8 @@ namespace FinanceManagement.ViewModels
 
         public string? From { get; set; }
 
+        public string? Type { get; set; }
+
         // For dropdown
         public List<SelectListItem>? Categories { get; set; }
     }

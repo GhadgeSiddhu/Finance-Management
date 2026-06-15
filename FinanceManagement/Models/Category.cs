@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using System.Transactions;
 
 namespace FinanceManagement.Models
 {
@@ -15,9 +14,11 @@ namespace FinanceManagement.Models
 
         [Required(ErrorMessage ="Type is required")]
         public string? Type { get; set; }
-       
         public int UserId { get; set; }
         public User? User { get; set; }
         public ICollection<Transaction>? Transactions { get; set; }
     }
 }
+       
+
+        

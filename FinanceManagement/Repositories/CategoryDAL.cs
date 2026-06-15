@@ -45,9 +45,6 @@ namespace FinanceManagement.Repositories
             }
         }
           
-            
-            
-
         public async Task DeleteAsync(int id)
         {
             var category = await context.categories.FindAsync(id);
@@ -60,3 +57,6 @@ namespace FinanceManagement.Repositories
         }
     }
 }
+            
+            
+

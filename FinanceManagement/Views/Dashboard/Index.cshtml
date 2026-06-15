@@ -4,68 +4,98 @@
     ViewData["Title"] = "Dashboard";
 }
 
-<h2 style="text-align:center;background-color:goldenrod">Dashboard</h2>
+<div class="container mt-4">
 
-<div class="row">
+    <!-- Page Header -->
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-primary">📈 Dashboard</h2>
+        <p class="text-muted">Quick overview of your financial status</p>
+    </div>
 
-    <!-- Total Income -->
-    <div class="col-md-4">
-        <div class="card text-white bg-success mb-3">
-            <div class="card-body text-center">
-                <h5 class="card-title">Total Income</h5>
-                <h3>₹ @Model.TotalIncome</h3>
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+
+        <!-- Total Income -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-success h-100">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Total Income</h6>
+                    <h3 class="fw-bold text-success">₹ @Model.TotalIncome</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Expense -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-danger h-100">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Total Expense</h6>
+                    <h3 class="fw-bold text-danger">₹ @Model.TotalExpense</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Balance -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-primary h-100">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Balance</h6>
+                    <h3 class="fw-bold @(Model.Balance >= 0 ? "text-success" : "text-danger")">
+                        ₹ @Model.Balance
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Quick Actions</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="row text-center g-3">
+
+                <div class="col-md-3">
+                    <a asp-controller="Transaction"
+                       asp-action="Create"
+                       asp-route-type="Income"
+                       asp-route-from="Dashboard"
+                       class="btn btn-success w-100 py-2">
+                        + Add Income
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a asp-controller="Transaction"
+                       asp-action="Create"
+                       asp-route-type="Expense"
+                       asp-route-from="Dashboard"
+                       class="btn btn-danger w-100 py-2">
+                        − Add Expense
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a asp-controller="Category"
+                       asp-action="Index"
+                       class="btn btn-primary w-100 py-2">
+                        Categories
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a asp-controller="Transaction"
+                       asp-action="Index"
+                       class="btn btn-dark w-100 py-2">
+                        Transactions
+                    </a>
+                </div>
+
             </div>
         </div>
     </div>
-
-    <!-- Total Expense -->
-    <div class="col-md-4">
-        <div class="card text-white bg-danger mb-3">
-            <div class="card-body text-center">
-                <h5 class="card-title">Total Expense</h5>
-                <h3>₹ @Model.TotalExpense</h3>
-            </div>
-        </div>
-    </div>
-
-    <!-- Balance -->
-    <div class="col-md-4">
-        <div class="card text-white bg-primary mb-3">
-            <div class="card-body text-center">
-                <h5 class="card-title">Balance</h5>
-                <h3>₹ @Model.Balance</h3>
-            </div>
-        </div>
-    </div>
-    <hr />
-
-    <div class="row text-center">
-        <div class="col-md-3">
-            <a asp-controller="transaction" asp-action="Create" asp-route-type="Income" asp-route-from="Dashboard" class="btn btn-success w-100">
-                +Add Income
-            </a>
-         </div>
-
-        <div class="col-md-3">
-            <a asp-controller="transaction" asp-action="create" asp-route-type="Expense" asp-route-from="Dashboard" class="btn btn-danger w-100">
-                -Add Expense
-            </a>
-        </div>
-
-        <div class="col-md-3">
-            <a asp-controller="category" asp-action="Index" class="btn btn-primary w-100">
-                Categories
-            </a>
-        </div>
-
-        <div class="col-md-3">
-            <a asp-controller="Transaction" asp-action="Index" class="btn btn-dark w-100">
-                Transactions
-            </a>
-        </div>
-    </div>
-
-    
 
 </div>
-

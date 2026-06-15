@@ -36,35 +36,38 @@ namespace FinanceManagement.Controllers
             return View(data);
         }
 
- 
+
 
 
         [HttpGet]
-        public async Task<IActionResult> Create(string from)
+        public async Task<IActionResult> Create(string type, string from)
         {
-            
-
             int? userId = HttpContext.Session.GetInt32("UserId");
-
             if (userId == null)
             {
                 return RedirectToAction("Login", "Account");
             }
 
-            var categories = await context.categories.Where(c => c.UserId == userId).ToListAsync();
 
+            var categoriesQuery = context.categories.Where(c => c.UserId == userId);
 
+            if(!String.IsNullOrEmpty(type))
+            {
+                categoriesQuery = categoriesQuery.Where(c => c.Type == type);
+            }
+
+            var categories = await categoriesQuery.ToListAsync();
 
             var vm = new TransactionCreateVM
             {
                 Date = DateTime.Today,
+                From = from,
+                Type = type,   
                 Categories = categories.Select(c => new SelectListItem
                 {
                     Value = c.CategoryId.ToString(),
                     Text = c.Name
-                }).ToList(),
-
-                From = from
+                }).ToList()
             };
 
             return View(vm);
@@ -76,18 +79,16 @@ namespace FinanceManagement.Controllers
         public async Task<IActionResult> Create(TransactionCreateVM model)
         {
             int? userId = HttpContext.Session.GetInt32("UserId");
-
             if (userId == null)
             {
                 return RedirectToAction("Login", "Account");
             }
 
-
-
+            // If validation fails, reload categories
             if (!ModelState.IsValid)
             {
                 model.Categories = await context.categories
-                    .Where(c => c.UserId == userId)
+                    .Where(c => c.UserId == userId && c.Type == model.TransactionType)
                     .Select(c => new SelectListItem
                     {
                         Value = c.CategoryId.ToString(),
@@ -112,15 +113,11 @@ namespace FinanceManagement.Controllers
             TempData["success"] = "Transaction added successfully";
             return RedirectToAction("Index");
         }
-
     }
 }
 
 
 
-       
-
-       
 
 
 
@@ -128,5 +125,9 @@ namespace FinanceManagement.Controllers
 
 
 
-           
+
+
+
+
+
 
